@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trekking & Hiking Club | Gear & Safety</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1b4332',
+            secondary: '#2d6a4f',
+            accent: '#e07a5f',
+            dark: '#121212',
+            light: '#f4f1de',
+            slate: '#4a4e69',
+            brown: '#bc6c25',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body
+  class="antialiased selection:bg-accent selection:text-white dark:bg-dark dark:text-light transition-colors duration-300">
+
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky w-full top-0 z-50 bg-dark border-b border-white/10 transition-all duration-300 py-4">
+    <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-2 group">
+        <i class="fa-solid fa-mountain-sun text-accent text-3xl group-hover:scale-110 transition-transform"></i>
+        <span
+          class="font-serif font-bold text-2xl tracking-tight text-white dark:text-light group-hover:text-accent transition-colors">TrekClub</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8">
+        <ul class="flex items-center gap-6 text-white dark:text-light font-medium text-sm tracking-wide">
+          <li class="relative group">
+            <a href="index.html" class="hover:text-accent transition-colors py-2 flex items-center gap-1">Home <i
+                class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <div
+              class="absolute top-full left-0 mt-2 w-40 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform translate-y-2 group-hover:translate-y-0 overflow-hidden">
+              <a href="index.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">Home
+                1</a>
+              <a href="home-2.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">Home
+                2</a>
+            </div>
+          </li>
+          <li class="relative group">
+            <a href="treks.html" class="hover:text-accent transition-colors py-2 flex items-center gap-1">Treks <i
+                class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <div
+              class="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform translate-y-2 group-hover:translate-y-0 overflow-hidden">
+              <a href="treks.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">All
+                Treks</a>
+              <a href="trek-details.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">Trek
+                Details</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="hover:text-accent transition-colors py-2">About</a></li>
+          <li><a href="experiences.html" class="hover:text-accent transition-colors py-2">Experiences</a></li>
+          <li><a href="gallery.html" class="hover:text-accent transition-colors py-2">Gallery</a></li>
+          <li><a href="gear-safety.html" class="text-accent transition-colors py-2">Gear & Safety</a></li>
+          <li><a href="contact.html" class="hover:text-accent transition-colors py-2">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-4">
+          <button class="theme-toggle text-white dark:text-light hover:text-accent transition-colors"
+            aria-label="Toggle Dark Mode">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </button>
+          <button
+            class="rtl-toggle text-white dark:text-light font-bold text-xs border border-white/30 rounded px-2 py-1 hover:border-accent hover:text-accent transition-colors">RTL</button>
+          <a href="login.html"
+            class="text-white dark:text-light font-bold text-sm hover:text-accent transition-colors">Login</a>
+          <a href="signup.html"
+            class="bg-accent hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-medium transition-colors shadow-lg shadow-accent/30 flex items-center gap-2">
+            Sign Up <i class="fa-solid fa-arrow-right rtl:-scale-x-100"></i>
+          </a>
+        </div>
+      </nav>
+
+      <div class="lg:hidden flex items-center gap-4">
+        <button class="theme-toggle text-white dark:text-light" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block"></i>
+        </button>
+        <button id="mobile-menu-btn" class="text-white dark:text-light text-2xl focus:outline-none">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer (Same as index) -->
+  <div id="mobile-menu"
+    class="fixed inset-y-0 right-0 w-full max-w-sm bg-white dark:bg-gray-900 z-[100] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+    <div class="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-800">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-mountain-sun text-accent text-2xl"></i>
+        <span class="font-serif font-bold text-xl text-gray-900 dark:text-white">Menu</span>
+      </div>
+      <button id="mobile-menu-close" class="text-gray-500 hover:text-accent dark:text-gray-400 text-2xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6">
+      <ul class="flex flex-col gap-4 text-lg font-medium text-gray-800 dark:text-gray-200">
+        <li>
+          <div class="font-semibold text-accent mb-2">Home</div>
+          <ul class="pl-4 flex flex-col gap-2 text-base text-gray-600 dark:text-gray-400">
+            <li><a href="index.html" class="block hover:text-accent">Home 1</a></li>
+            <li><a href="home-2.html" class="block hover:text-accent">Home 2</a></li>
+          </ul>
+        </li>
+        <li>
+          <div class="font-semibold mb-2 text-accent">Treks</div>
+          <ul class="pl-4 flex flex-col gap-2 text-base text-gray-600 dark:text-gray-400">
+            <li><a href="treks.html" class="block hover:text-accent">All Treks</a></li>
+            <li><a href="trek-details.html" class="block hover:text-accent">Trek Details</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">About</a></li>
+        <li><a href="experiences.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Experiences</a></li>
+        <li><a href="gallery.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Gallery</a></li>
+        <li><a href="gear-safety.html" class="block text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Gear
+            & Safety</a></li>
+        <li><a href="contact.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Contact</a></li>
+      </ul>
+      <div class="mt-8 flex flex-col gap-4">
+        <button
+          class="rtl-toggle w-full border border-gray-300 dark:border-gray-700 rounded py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Toggle
+          RTL</button>
+        <a href="login.html"
+          class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 text-center py-3 rounded-lg font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Login</a>
+        <a href="signup.html"
+          class="w-full bg-accent text-white text-center py-3 rounded-lg font-medium shadow-lg hover:bg-orange-600 transition-colors">Sign
+          Up</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Section 1 — Gear & Safety Hero -->
+    <section
+      class="relative h-[60vh] min-h-[500px] hero-responsive-container flex items-center justify-center text-center overflow-hidden">
+      <!-- Unique Image 61 -->
+      <div class="absolute inset-0 w-full h-full">
+        <img src="https://loremflickr.com/1920/1080/trekking,equipment,gear?lock=61" alt="Gear and Safety"
+          class="w-full h-full object-cover object-center transform scale-105" data-aos="zoom-out"
+          data-aos-duration="2500">
+        <div class="absolute inset-0 hero-overlay"></div>
+      </div>
+
+      <div class="container mx-auto px-4 relative z-10 text-white mt-16" data-aos="fade-up" data-aos-delay="200">
+        <span class="text-accent font-semibold tracking-wider uppercase text-sm mb-4 block">Preparation is Key</span>
+        <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6">Gear & Safety</h1>
+        <p class="text-lg text-gray-300 max-w-2xl mx-auto">Equip yourself for success and understand our unwavering
+          commitment to your wellbeing on the trail.</p>
+      </div>
+    </section>
+
+    <!-- Section 2 — Essential Trekking Gear -->
+    <section class="py-24 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <h2 class="text-4xl md:text-5xl font-serif font-bold text-dark dark:text-white mb-4">Essential Equipment</h2>
+          <p class="text-gray-600 dark:text-gray-400">The right gear makes the difference between enduring a trek and
+            enjoying it.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Gear 1 -->
+          <div class="bg-light dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg group" data-aos="fade-up"
+            data-aos-delay="100">
+            <!-- Unique Image 62 -->
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.pexels.com/photos/37409595/pexels-photo-37409595.jpeg" alt="Trekking Boots"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Footwear</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Waterproof, well broken-in trekking boots with ankle
+                support. Do not bring brand new boots.</p>
+            </div>
+          </div>
+
+          <!-- Gear 2 -->
+          <div class="bg-light dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg group" data-aos="fade-up"
+            data-aos-delay="200">
+            <!-- Unique Image 63 -->
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&h=400&fit=crop" alt="Backpack"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Backpack</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">A 30-40L daypack for your daily essentials. Porters
+                will carry your main duffel bag.</p>
+            </div>
+          </div>
+
+          <!-- Gear 3 -->
+          <div class="bg-light dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg group" data-aos="fade-up"
+            data-aos-delay="300">
+            <!-- Unique Image 64 -->
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.pexels.com/photos/31186000/pexels-photo-31186000.jpeg" alt="Layering"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Clothing Layers</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Base layers, fleece mid-layers, and a waterproof hard
+                shell. Avoid cotton materials entirely.</p>
+            </div>
+          </div>
+
+          <!-- Gear 4 -->
+          <div class="bg-light dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg group" data-aos="fade-up"
+            data-aos-delay="400">
+            <!-- Unique Image 65 -->
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.pexels.com/photos/37263498/pexels-photo-37263498.jpeg" alt="Navigation"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Accessories</h3>
+              <p class="text-gray-600 dark:text-gray-400 text-sm">Polarized sunglasses, headlamp with extra batteries,
+                trekking poles, and a 2L hydration system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 — Packing Checklist (Interactive-style) -->
+    <section class="py-24 bg-light dark:bg-dark border-b border-gray-200 dark:border-gray-800">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex flex-col md:flex-row gap-12">
+          <div class="w-full md:w-1/3" data-aos="fade-right">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-dark dark:text-white mb-4">Ultimate Checklist</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-8">A comprehensive guide to what goes in your duffel bag and
+              what goes in your daypack.</p>
+            <div class="bg-accent/10 border border-accent p-6 rounded-2xl">
+              <i class="fa-solid fa-circle-info text-accent text-2xl mb-2"></i>
+              <h4 class="font-bold text-dark dark:text-white mb-2">Weight Limits</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Internal mountain flights strictly limit checked
+                baggage to 10kg and carry-on to 5kg per person.</p>
+            </div>
+          </div>
+
+          <div class="w-full md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-left">
+            <!-- List 1 -->
+            <div
+              class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+              <h3
+                class="font-bold text-xl text-dark dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">
+                Clothing & Footwear</h3>
+              <ul class="space-y-3">
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Waterproof
+                  trekking boots</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Camp shoes /
+                  sandals</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> 4x Wool trekking
+                  socks</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> 2x Base layer
+                  tops (merino)</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> 1x Base layer
+                  bottom</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> 2x Trekking pants
+                  (zip-off)</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Fleece jacket
+                </li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Waterproof shell
+                  jacket</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Down jacket</li>
+              </ul>
+            </div>
+
+            <!-- List 2 -->
+            <div
+              class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+              <h3
+                class="font-bold text-xl text-dark dark:text-white mb-4 border-b border-gray-200 dark:border-gray-700 pb-2">
+                Gear & First Aid</h3>
+              <ul class="space-y-3">
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Sleeping bag
+                  (-15°C)</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Trekking poles
+                  (adjustable)</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Headlamp +
+                  batteries</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> 2L Water bladder
+                  / bottles</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Water
+                  purification tablets</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Sunscreen (SPF
+                  50+) & Lip balm</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Personal first
+                  aid (blister kit)</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Power bank
+                  (20,000mAh)</li>
+                <li class="flex items-center gap-3"><i class="fa-regular fa-square text-gray-300"></i> Dry bags for
+                  electronics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 — Safety Guidelines -->
+    <section class="py-24 bg-white dark:bg-gray-900 overflow-hidden">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <h2 class="text-4xl md:text-5xl font-serif font-bold text-dark dark:text-white mb-4">Our Safety Protocols</h2>
+          <p class="text-gray-600 dark:text-gray-400">We leave nothing to chance. Your safety is our absolute highest
+            priority on every expedition.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-8 rounded-2xl bg-gray-50 dark:bg-gray-800 text-center" data-aos="fade-up" data-aos-delay="100">
+            <div
+              class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+              <i class="fa-solid fa-kit-medical"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark dark:text-white mb-4">Medical Preparedness</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">All guides carry comprehensive wilderness trauma kits,
+              supplementary oxygen, and portable altitude chambers (Gamow bags) for high-altitude treks.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-gray-50 dark:bg-gray-800 text-center" data-aos="fade-up" data-aos-delay="200">
+            <div
+              class="w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+              <i class="fa-solid fa-satellite-dish"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark dark:text-white mb-4">Communication</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Expeditions are equipped with satellite phones for
+              remote communication with our base office and local helicopter rescue services 24/7.</p>
+          </div>
+
+          <div class="p-8 rounded-2xl bg-gray-50 dark:bg-gray-800 text-center" data-aos="fade-up" data-aos-delay="300">
+            <div
+              class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+              <i class="fa-solid fa-cloud-sun-rain"></i>
+            </div>
+            <h3 class="text-xl font-bold text-dark dark:text-white mb-4">Weather Monitoring</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm">Guides receive daily satellite weather reports. We
+              strictly adhere to turn-around times and will not hesitate to delay a summit bid for safety.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 — Trek Preparation CTA -->
+    <section class="py-24 bg-primary relative text-center">
+      <!-- Topographic Background -->
+      <div
+        class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent bg-[length:20px_20px]">
+      </div>
+
+      <div class="container mx-auto px-4 relative z-10" data-aos="zoom-in">
+        <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Ready for the Challenge?</h2>
+        <p class="text-xl text-gray-200 mb-10 max-w-2xl mx-auto">Now that you know what it takes, it's time to choose
+          your route and begin your physical preparation.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="treks.html"
+            class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-xl">
+            Browse Routes
+          </a>
+          <a href="contact.html"
+            class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold transition-all hover:scale-105 shadow-lg shadow-accent/40">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Same as index) -->
+  <footer class="bg-dark text-white pt-20 pb-10 border-t border-white/10">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div>
+          <a href="index.html" class="flex items-center gap-2 mb-6">
+            <i class="fa-solid fa-mountain-sun text-accent text-3xl"></i>
+            <span class="font-serif font-bold text-2xl tracking-tight">TrekClub</span>
+          </a>
+          <p class="text-gray-400 mb-6 leading-relaxed">
+            Premium trekking and hiking experiences for those who seek adventure, nature, and personal growth.
+          </p>
+          <div class="flex gap-4">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-youtube"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-xl font-bold mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-accent transition-colors">About Us</a></li>
+            <li><a href="experiences.html" class="text-gray-400 hover:text-accent transition-colors">Past
+                Experiences</a></li>
+            <li><a href="gallery.html" class="text-gray-400 hover:text-accent transition-colors">Gallery</a></li>
+            <li><a href="gear-safety.html" class="text-gray-400 hover:text-accent transition-colors">Gear & Safety</a>
+            </li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-accent transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-xl font-bold mb-6">Top Routes</h4>
+          <ul class="space-y-3">
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Everest Base
+                Camp</a></li>
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Mont Blanc
+                Circuit</a></li>
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Inca Trail,
+                Peru</a></li>
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Kilimanjaro
+                Summit</a></li>
+            <li><a href="treks.html"
+                class="text-gray-400 hover:text-accent transition-colors text-sm font-semibold mt-2 block">View All
+                Routes &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-xl font-bold mb-6">Join The Club</h4>
+          <p class="text-gray-400 mb-4">Subscribe to get updates on new routes and early bird registration.</p>
+          <form class="flex flex-col gap-3">
+            <input type="email" placeholder="Email Address"
+              class="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent w-full"
+              required>
+            <button type="submit"
+              class="bg-accent hover:bg-orange-600 text-white rounded-lg px-4 py-3 font-semibold transition-colors w-full">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div
+        class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+        <p>&copy; 2026 TrekClub. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+        <a href="#"
+          class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-white transition-colors"
+          aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

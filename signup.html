@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trekking & Hiking Club | Sign Up</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#173F35', /* Strict Two-Color Brand System */
+            accent: '#D96B4C',
+            dark: '#1A1A1A',
+            light: '#F7F5F0',
+            neutral: '#EEECE6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    /* Loader */
+    #loader {
+      position: fixed; inset: 0; background: #F7F5F0; z-index: 9999; display: flex; justify-content: center; align-items: center; transition: opacity 0.5s ease;
+    }
+    html.dark #loader { background: #1A1A1A; }
+    .spinner { width: 50px; height: 50px; border: 5px solid #173F35; border-bottom-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* Custom scrollbar for form area if needed */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: rgba(156, 163, 175, 0.5);
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="bg-light dark:bg-dark text-gray-800 dark:text-gray-200 antialiased selection:bg-accent selection:text-white min-h-screen flex items-center justify-center">
+
+  <div id="loader"><div class="spinner"></div></div>
+
+  <main class="w-full flex min-h-screen relative">
+    
+    <!-- Hero Background -->
+    <div class="absolute inset-0 w-full h-full z-0 pointer-events-none">
+      <img src="https://loremflickr.com/1920/1080/adventure,group,summit?lock=81" alt="Signup Background" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 hero-overlay"></div>
+    </div>
+    
+    <!-- Auth Card Container -->
+    <div class="w-full flex flex-col items-center min-h-screen px-4 py-8 relative z-10 custom-scrollbar overflow-y-auto">
+      
+      <!-- Top Controls -->
+      <div class="absolute top-4 right-4 md:top-8 md:right-8 flex items-center gap-4 z-10">
+        <button class="theme-toggle text-gray-500 hover:text-accent dark:text-gray-400 transition-colors" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon dark:hidden text-xl"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-xl"></i>
+        </button>
+        <button class="rtl-toggle font-bold text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 hover:border-accent hover:text-accent dark:hover:border-accent text-gray-600 dark:text-gray-400 transition-colors">RTL</button>
+      </div>
+
+      <div class="w-full max-w-lg bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-8 md:p-12 my-auto">
+        <div class="text-center w-full mb-8">
+          <!-- Logo -->
+          <a href="index.html" class="inline-flex items-center justify-center gap-2 mb-8 group">
+            <i class="fa-solid fa-mountain-sun text-accent text-3xl group-hover:scale-110 transition-transform"></i>
+            <span class="font-serif font-bold text-2xl tracking-tight text-primary dark:text-white group-hover:text-accent transition-colors">TrekClub</span>
+          </a>
+
+          <h1 class="text-3xl md:text-4xl font-serif font-bold text-primary dark:text-white mb-2">Create Your Adventure Account</h1>
+          <p class="text-gray-500 dark:text-gray-400">Join us to book expeditions, track your journeys, and connect with fellow hikers.</p>
+        </div>
+        
+        <!-- Validation Success Message -->
+        <div id="success-msg" class="hidden bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 p-4 rounded-lg mb-6 border border-green-200 dark:border-green-800 flex items-center gap-3">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Account created successfully! Redirecting...</span>
+        </div>
+
+        <form id="signup-form" class="space-y-5" novalidate>
+          
+          <!-- Full Name -->
+          <div>
+            <label for="name" class="block text-sm font-bold text-primary dark:text-gray-300 mb-2">Full Name</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <i class="fa-regular fa-user text-gray-400"></i>
+              </div>
+              <input type="text" id="name" class="w-full bg-white dark:bg-dark border border-gray-300 dark:border-gray-700 rounded-lg pl-11 pr-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="Alex Explorer" required>
+            </div>
+            <p class="error-msg text-red-500 text-xs mt-1 hidden">Please enter your full name.</p>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-sm font-bold text-primary dark:text-gray-300 mb-2">Email Address</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <i class="fa-regular fa-envelope text-gray-400"></i>
+              </div>
+              <input type="email" id="email" class="w-full bg-white dark:bg-dark border border-gray-300 dark:border-gray-700 rounded-lg pl-11 pr-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="adventurer@example.com" required>
+            </div>
+            <p class="error-msg text-red-500 text-xs mt-1 hidden">Please enter a valid email address.</p>
+          </div>
+
+          <!-- Phone Number -->
+          <div>
+            <label for="phone" class="block text-sm font-bold text-primary dark:text-gray-300 mb-2">Phone Number</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <i class="fa-solid fa-phone text-gray-400 text-sm"></i>
+              </div>
+              <input type="tel" id="phone" class="w-full bg-white dark:bg-dark border border-gray-300 dark:border-gray-700 rounded-lg pl-11 pr-4 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="+1 (555) 000-0000" required>
+            </div>
+            <p class="error-msg text-red-500 text-xs mt-1 hidden">Please enter a valid phone number.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Password -->
+            <div>
+              <label for="password" class="block text-sm font-bold text-primary dark:text-gray-300 mb-2">Password</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <i class="fa-solid fa-lock text-gray-400 text-sm"></i>
+                </div>
+                <input type="password" id="password" class="w-full bg-white dark:bg-dark border border-gray-300 dark:border-gray-700 rounded-lg pl-10 pr-10 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="••••••••" required>
+                <button type="button" class="toggle-password absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-accent transition-colors" data-target="password">
+                  <i class="fa-regular fa-eye text-sm"></i>
+                </button>
+              </div>
+              <p class="error-msg text-red-500 text-xs mt-1 hidden">Min 6 characters required.</p>
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+              <label for="confirm-password" class="block text-sm font-bold text-primary dark:text-gray-300 mb-2">Confirm</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                  <i class="fa-solid fa-check-double text-gray-400 text-sm"></i>
+                </div>
+                <input type="password" id="confirm-password" class="w-full bg-white dark:bg-dark border border-gray-300 dark:border-gray-700 rounded-lg pl-10 pr-10 py-3 text-gray-900 dark:text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors" placeholder="••••••••" required>
+                <button type="button" class="toggle-password absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-accent transition-colors" data-target="confirm-password">
+                  <i class="fa-regular fa-eye text-sm"></i>
+                </button>
+              </div>
+              <p class="error-msg text-red-500 text-xs mt-1 hidden">Passwords must match.</p>
+            </div>
+          </div>
+
+          <!-- Terms & Conditions -->
+          <div class="pt-2">
+            <label class="flex items-start gap-3 cursor-pointer group">
+              <input type="checkbox" id="terms" class="mt-1 w-4 h-4 rounded border-gray-300 text-accent focus:ring-accent accent-accent cursor-pointer">
+              <span class="text-gray-600 dark:text-gray-400 text-sm leading-tight">
+                I agree to the <a href="#" class="font-semibold text-accent hover:text-orange-600 transition-colors">Terms & Conditions</a>, <a href="#" class="font-semibold text-accent hover:text-orange-600 transition-colors">Privacy Policy</a>, and extreme activity liability waiver.
+              </span>
+            </label>
+            <p id="terms-error" class="text-red-500 text-xs mt-1 hidden">You must agree to the terms to continue.</p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="w-full bg-primary hover:bg-[#0f2c25] text-white py-3.5 rounded-lg font-bold shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] mt-4">
+            Create Account
+          </button>
+        </form>
+
+        <div class="mt-8 relative">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-200 dark:border-gray-800"></div>
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-4 bg-light dark:bg-dark text-gray-500">Or sign up with</span>
+          </div>
+        </div>
+
+        <!-- Social Signup -->
+        <div class="mt-6 grid grid-cols-3 gap-4">
+          <button type="button" class="flex items-center justify-center p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+            <i class="fa-brands fa-google text-gray-700 dark:text-gray-300 group-hover:text-accent"></i>
+          </button>
+          <button type="button" class="flex items-center justify-center p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+            <i class="fa-brands fa-facebook-f text-gray-700 dark:text-gray-300 group-hover:text-blue-600"></i>
+          </button>
+          <button type="button" class="flex items-center justify-center p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+            <i class="fa-brands fa-apple text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white"></i>
+          </button>
+        </div>
+
+        <p class="mt-10 text-center text-sm text-gray-600 dark:text-gray-400">
+          Already have an account? <a href="login.html" class="font-bold text-accent hover:text-orange-600 transition-colors">Login</a>
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Loader
+      const loader = document.getElementById('loader');
+      if (loader) {
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          setTimeout(() => {
+            loader.style.display = 'none';
+          }, 500);
+        }, 500);
+      }
+
+      // Theme
+      const themeToggleBtns = document.querySelectorAll('.theme-toggle');
+      const htmlElement = document.documentElement;
+      
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlElement.classList.add('dark');
+      } else {
+        htmlElement.classList.remove('dark');
+      }
+
+      themeToggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          htmlElement.classList.toggle('dark');
+          localStorage.theme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+      });
+
+      // RTL
+      const rtlToggleBtns = document.querySelectorAll('.rtl-toggle');
+      if (localStorage.dir === 'rtl') {
+        htmlElement.setAttribute('dir', 'rtl');
+      } else {
+        htmlElement.setAttribute('dir', 'ltr');
+      }
+
+      rtlToggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const currentDir = htmlElement.getAttribute('dir');
+          if (currentDir === 'ltr' || !currentDir) {
+            htmlElement.setAttribute('dir', 'rtl');
+            localStorage.dir = 'rtl';
+          } else {
+            htmlElement.setAttribute('dir', 'ltr');
+            localStorage.dir = 'ltr';
+          }
+        });
+      });
+
+      // Password Toggles
+      const toggleBtns = document.querySelectorAll('.toggle-password');
+      toggleBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const targetId = this.getAttribute('data-target');
+          const input = document.getElementById(targetId);
+          
+          if(input) {
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fa-regular fa-eye text-sm"></i>' : '<i class="fa-regular fa-eye-slash text-sm"></i>';
+          }
+        });
+      });
+
+      // Form Validation
+      const form = document.getElementById('signup-form');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const passwordInput = document.getElementById('password');
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const termsCheckbox = document.getElementById('terms');
+      const termsError = document.getElementById('terms-error');
+      const successMsg = document.getElementById('success-msg');
+
+      function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(String(email).toLowerCase());
+      }
+      
+      function validatePhone(phone) {
+        // Basic phone validation (allowing digits, spaces, plus, hyphens, brackets)
+        const re = /^[\d\s\+\-\(\)]+$/;
+        return re.test(String(phone).trim()) && phone.trim().length >= 7;
+      }
+
+      function showError(input, show) {
+        const errorEl = input.parentElement.nextElementSibling;
+        if(show) {
+          errorEl.classList.remove('hidden');
+          input.classList.add('border-red-500', 'focus:border-red-500', 'focus:ring-red-500');
+          input.classList.remove('border-gray-300', 'dark:border-gray-700', 'focus:border-accent', 'focus:ring-accent');
+        } else {
+          errorEl.classList.add('hidden');
+          input.classList.remove('border-red-500', 'focus:border-red-500', 'focus:ring-red-500');
+          input.classList.add('border-gray-300', 'dark:border-gray-700', 'focus:border-accent', 'focus:ring-accent');
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let isValid = true;
+        
+        // Validate Name
+        if(nameInput.value.trim().length < 2) {
+          showError(nameInput, true);
+          isValid = false;
+        } else {
+          showError(nameInput, false);
+        }
+
+        // Validate Email
+        if(!validateEmail(emailInput.value)) {
+          showError(emailInput, true);
+          isValid = false;
+        } else {
+          showError(emailInput, false);
+        }
+        
+        // Validate Phone
+        if(!validatePhone(phoneInput.value)) {
+          showError(phoneInput, true);
+          isValid = false;
+        } else {
+          showError(phoneInput, false);
+        }
+
+        // Validate Password
+        if(passwordInput.value.trim().length < 6) {
+          showError(passwordInput, true);
+          isValid = false;
+        } else {
+          showError(passwordInput, false);
+        }
+        
+        // Validate Confirm Password
+        if(passwordInput.value !== confirmPasswordInput.value || confirmPasswordInput.value.trim() === '') {
+          showError(confirmPasswordInput, true);
+          isValid = false;
+        } else {
+          showError(confirmPasswordInput, false);
+        }
+        
+        // Validate Terms
+        if(!termsCheckbox.checked) {
+          termsError.classList.remove('hidden');
+          isValid = false;
+        } else {
+          termsError.classList.add('hidden');
+        }
+
+        // Success
+        if(isValid) {
+          form.style.display = 'none';
+          successMsg.classList.remove('hidden');
+          
+          // Mock redirect
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1500);
+        }
+      });
+      
+      // Clear errors on input
+      [nameInput, emailInput, phoneInput, passwordInput, confirmPasswordInput].forEach(input => {
+        input.addEventListener('input', () => {
+          showError(input, false);
+        });
+      });
+      
+      termsCheckbox.addEventListener('change', () => {
+        if(termsCheckbox.checked) {
+          termsError.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

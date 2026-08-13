@@ -1,0 +1,344 @@
+/* Base styles for Trekking & Hiking Club */
+:root {
+  --primary: #1b4332; /* Deep forest green */
+  --secondary: #2d6a4f;
+  --accent: #e07a5f; /* Muted orange accent */
+  --dark: #121212; /* Charcoal */
+  --light: #f4f1de; /* Off-white / warm sand */
+  --slate: #4a4e69; /* Mountain slate */
+  --brown: #bc6c25; /* Earth brown */
+}
+
+/* Custom fonts are handled by Tailwind config in HTML, but setting fallbacks here */
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  background-color: var(--light);
+  color: var(--dark);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Dark mode basic overrides if Tailwind classes don't cover everything */
+html.dark body {
+  background-color: var(--dark);
+  color: var(--light);
+}
+
+/* Utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+html.dark .glass {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hide scrollbar for clean look in some horizontal lists if needed */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Header transition */
+header {
+  transition: all 0.3s ease;
+}
+header.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+html.dark header.scrolled {
+  background: rgba(18, 18, 18, 0.95);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+/* Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--light);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.5s ease;
+}
+html.dark #loader {
+  background: var(--dark);
+}
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--primary);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* ========================================= */
+/* FIX: Light Mode Header & Footer Overrides */
+/* ========================================= */
+
+html:not(.dark) header.sticky.bg-dark {
+  background-color: var(--light);
+  border-bottom-color: rgba(0,0,0,0.1);
+}
+
+html:not(.dark) header.sticky.bg-dark .text-white {
+  color: var(--dark);
+}
+
+html:not(.dark) header.sticky.bg-dark .border-white\/30,
+html:not(.dark) header.sticky.bg-dark .dark\:border-light\/30 {
+  border-color: rgba(0,0,0,0.2);
+}
+
+html:not(.dark) header.sticky.bg-dark a.bg-accent {
+  color: #ffffff;
+}
+
+html:not(.dark) header.sticky.bg-dark a.hover\:text-accent:hover,
+html:not(.dark) header.sticky.bg-dark button.hover\:text-accent:hover,
+html:not(.dark) header.sticky.bg-dark .group:hover .group-hover\:text-accent {
+  color: var(--accent);
+}
+
+html:not(.dark) footer.bg-dark {
+  background-color: var(--light);
+  color: var(--dark);
+  border-top-color: rgba(0,0,0,0.1);
+}
+
+html:not(.dark) footer.bg-dark .text-white {
+  color: var(--dark);
+}
+
+html:not(.dark) footer.bg-dark .text-gray-400 {
+  color: var(--slate);
+}
+
+html:not(.dark) footer.bg-dark .bg-white\/5 {
+  background-color: rgba(0,0,0,0.05);
+}
+
+html:not(.dark) footer.bg-dark .border-white\/10 {
+  border-color: rgba(0,0,0,0.1);
+}
+
+html:not(.dark) footer.bg-dark input.text-white {
+  color: var(--dark);
+}
+
+html:not(.dark) footer.bg-dark button.bg-accent {
+  color: #ffffff;
+}
+
+html:not(.dark) footer.bg-dark a.hover\:text-white:hover {
+  color: var(--primary);
+}
+
+html:not(.dark) footer.bg-dark a.hover\:text-accent:hover {
+  color: var(--accent);
+}
+
+/* ========================================= */
+/* FIX: 1024px Nav Bar Overflow              */
+/* ========================================= */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  header nav.lg\:flex {
+    display: none !important;
+  }
+  header div.lg\:hidden {
+    display: flex !important;
+  }
+}
+
+/* ========================================= */
+/* GLOBAL RESPONSIVE LAYOUT OVERRIDES        */
+/* ========================================= */
+
+/* 1. Global Anti-Overflow & Sizing */
+html, body {
+  /* overflow-x: clip allows position: sticky to work! */
+  overflow-x: clip !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+img:not(.object-cover):not(.absolute):not(.h-full), 
+video:not(.object-cover):not(.absolute):not(.h-full) {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Ensure absolute elements don't bleed out of viewport */
+@media (max-width: 1023px) {
+  .absolute {
+    max-width: calc(100vw - 2rem) !important;
+  }
+}
+
+/* 2. Responsive Typography (Mobile Scaling) */
+@media (max-width: 639px) {
+  .text-5xl, .text-6xl, .text-7xl {
+    font-size: clamp(2.5rem, 8vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+    word-wrap: break-word !important;
+  }
+  .text-4xl {
+    font-size: clamp(2rem, 6vw, 2.5rem) !important;
+    line-height: 1.2 !important;
+  }
+  .whitespace-nowrap {
+    white-space: normal !important;
+  }
+}
+
+/* 3. Mobile Layouts (Below 640px) */
+@media (max-width: 639px) {
+  /* Force clean 1-column grids for all cards on mobile */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Make buttons stack naturally */
+  .flex:has(a.bg-accent):not(nav, header .flex), 
+  .flex:has(button.bg-accent):not(nav, header .flex),
+  .flex.gap-4.mt-8, .flex.gap-6.mt-8,
+  form .flex {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  
+  a.bg-accent, button.bg-accent, 
+  a.border-accent, button.border-accent {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    margin-bottom: 0.75rem !important;
+    min-height: 44px !important;
+  }
+
+  /* Reset fixed widths that cause horizontal scroll */
+  .w-72, .w-80, .w-96, .w-\[100vw\] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* 4. Tablet Layouts (640px to 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Enforce 2 column grids on tablet for 3 or 4 column designs */
+  .md\:grid-cols-3, .lg\:grid-cols-3, .lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  
+  /* The "3 Cards" Requirement: Center the 3rd card gracefully */
+  .md\:grid-cols-3 > *:nth-child(3):last-child,
+  .lg\:grid-cols-3 > *:nth-child(3):last-child,
+  .grid > *:nth-child(3):last-child {
+    grid-column: span 2 / span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: 450px !important;
+  }
+
+  /* The "5 Cards" Requirement: Center the 5th card */
+  .grid > *:nth-child(5):last-child {
+    grid-column: span 2 / span 2 !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: 450px !important;
+  }
+}
+
+/* 5. Hero Floating Card Fix for Mobile & Tablet */
+@media (max-width: 1023px) {
+  .absolute.backdrop-blur-md, .backdrop-blur-sm.absolute {
+    position: relative !important;
+    width: 100% !important;
+    margin-top: 2rem !important;
+    bottom: auto !important;
+    right: auto !important;
+    left: auto !important;
+    transform: none !important;
+  }
+}
+
+/* ========================================= */
+/* HEADER MENU CENTERING & REMOVE LOGIN      */
+/* ========================================= */
+
+/* Remove Login Button from Header */
+header a[href="login.html"] {
+  display: none !important;
+}
+
+/* Perfectly Center Menu on Desktop */
+@media (min-width: 1280px) {
+  header > .container {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center;
+  }
+  header > .container > a.group {
+    justify-self: start;
+  }
+  header nav.lg\:flex {
+    display: contents !important;
+  }
+  header nav.lg\:flex > ul {
+    justify-self: center;
+  }
+  header nav.lg\:flex > div {
+    justify-self: end;
+  }
+}
+
+/* Remove arrow mark from Signup Button */
+header a[href="signup.html"] i {
+  display: none !important;
+}
+
+/* ========================================= */
+/* HERO SECTION STANDARDIZATION              */
+/* ========================================= */
+
+/* Premium Deep Forest Green Overlay */
+.hero-overlay {
+  background: linear-gradient(to right, rgba(10, 45, 25, 0.85), rgba(10, 45, 25, 0.4)) !important;
+}
+
+/* Responsive Hero Container (Prevents severe mobile crop) */
+@media (max-width: 1023px) {
+  .hero-responsive-container {
+    min-height: 70vh !important;
+    height: auto !important;
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+  }
+}

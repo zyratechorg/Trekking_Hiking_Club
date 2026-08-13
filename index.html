@@ -1,1 +1,766 @@
-ufygu
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trekking & Hiking Club | Find Your Next Adventure</title>
+  <meta name="description"
+    content="Join our premium trekking and hiking club. Discover amazing routes, prepare for adventures, and join a community of outdoor enthusiasts.">
+
+  <!-- Tailwind CSS via CDN with Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1b4332',
+            secondary: '#2d6a4f',
+            accent: '#e07a5f',
+            dark: '#121212',
+            light: '#f4f1de',
+            slate: '#4a4e69',
+            brown: '#bc6c25',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body
+  class="antialiased selection:bg-accent selection:text-white dark:bg-dark dark:text-light transition-colors duration-300">
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky w-full top-0 z-50 bg-dark border-b border-white/10 transition-all duration-300 py-4">
+    <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2 group">
+        <i class="fa-solid fa-mountain-sun text-accent text-3xl group-hover:scale-110 transition-transform"></i>
+        <span
+          class="font-serif font-bold text-2xl tracking-tight text-white dark:text-light group-hover:text-accent transition-colors">TrekClub</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <ul class="flex items-center gap-6 text-white dark:text-light font-medium text-sm tracking-wide">
+          <li class="relative group">
+            <a href="index.html"
+              class="hover:text-accent transition-colors py-2 flex items-center gap-1 text-accent">Home <i
+                class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <!-- Dropdown -->
+            <div
+              class="absolute top-full left-0 mt-2 w-40 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform translate-y-2 group-hover:translate-y-0 overflow-hidden">
+              <a href="index.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">Home
+                1</a>
+              <a href="home-2.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">Home
+                2</a>
+            </div>
+          </li>
+          <li class="relative group">
+            <a href="treks.html" class="hover:text-accent transition-colors py-2 flex items-center gap-1">Treks <i
+                class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <div
+              class="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform translate-y-2 group-hover:translate-y-0 overflow-hidden">
+              <a href="treks.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">All
+                Treks</a>
+              <a href="trek-details.html"
+                class="block px-4 py-3 text-gray-800 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-accent border-l-2 border-transparent hover:border-accent transition-colors">Trek
+                Details</a>
+            </div>
+          </li>
+          <li><a href="about.html" class="hover:text-accent transition-colors py-2">About</a></li>
+          <li><a href="experiences.html" class="hover:text-accent transition-colors py-2">Experiences</a></li>
+          <li><a href="gallery.html" class="hover:text-accent transition-colors py-2">Gallery</a></li>
+          <li><a href="gear-safety.html" class="hover:text-accent transition-colors py-2">Gear & Safety</a></li>
+          <li><a href="contact.html" class="hover:text-accent transition-colors py-2">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-4">
+          <button class="theme-toggle text-white dark:text-light hover:text-accent transition-colors"
+            aria-label="Toggle Dark Mode">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </button>
+          <button
+            class="rtl-toggle text-white dark:text-light font-bold text-xs border border-white/30 dark:border-light/30 rounded px-2 py-1 hover:border-accent hover:text-accent transition-colors"
+            aria-label="Toggle RTL">RTL</button>
+          <a href="login.html"
+            class="text-white dark:text-light font-bold text-sm hover:text-accent transition-colors">Login</a>
+          <a href="signup.html"
+            class="bg-accent hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-medium transition-colors shadow-lg shadow-accent/30 flex items-center gap-2">
+            Sign Up <i class="fa-solid fa-arrow-right rtl:-scale-x-100"></i>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="lg:hidden flex items-center gap-4">
+        <button class="theme-toggle text-white dark:text-light" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon dark:hidden"></i>
+          <i class="fa-solid fa-sun hidden dark:block"></i>
+        </button>
+        <button id="mobile-menu-btn" class="text-white dark:text-light text-2xl focus:outline-none">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu"
+    class="fixed inset-y-0 right-0 w-full max-w-sm bg-white dark:bg-gray-900 z-[100] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+    <div class="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-800">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-mountain-sun text-accent text-2xl"></i>
+        <span class="font-serif font-bold text-xl text-gray-900 dark:text-white">Menu</span>
+      </div>
+      <button id="mobile-menu-close" class="text-gray-500 hover:text-accent dark:text-gray-400 text-2xl">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto p-6">
+      <ul class="flex flex-col gap-4 text-lg font-medium text-gray-800 dark:text-gray-200">
+        <li>
+          <div class="font-semibold text-accent mb-2">Home</div>
+          <ul class="pl-4 flex flex-col gap-2 text-base text-gray-600 dark:text-gray-400">
+            <li><a href="index.html" class="block hover:text-accent">Home 1</a></li>
+            <li><a href="home-2.html" class="block hover:text-accent">Home 2</a></li>
+          </ul>
+        </li>
+        <li>
+          <div class="font-semibold mb-2">Treks</div>
+          <ul class="pl-4 flex flex-col gap-2 text-base text-gray-600 dark:text-gray-400">
+            <li><a href="treks.html" class="block hover:text-accent">All Treks</a></li>
+            <li><a href="trek-details.html" class="block hover:text-accent">Trek Details</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">About</a></li>
+        <li><a href="experiences.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Experiences</a></li>
+        <li><a href="gallery.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Gallery</a></li>
+        <li><a href="gear-safety.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Gear & Safety</a></li>
+        <li><a href="contact.html"
+            class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Contact</a></li>
+      </ul>
+      <div class="mt-8 flex flex-col gap-4">
+        <button
+          class="rtl-toggle w-full border border-gray-300 dark:border-gray-700 rounded py-3 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">Toggle
+          RTL</button>
+        <a href="login.html"
+          class="w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-gray-200 text-center py-3 rounded-lg font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">Login</a>
+        <a href="signup.html"
+          class="w-full bg-accent text-white text-center py-3 rounded-lg font-medium shadow-lg hover:bg-orange-600 transition-colors">Sign
+          Up</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Section 1 — Premium Adventure Hero -->
+    <section class="relative h-screen min-h-[600px] hero-responsive-container flex items-center overflow-hidden">
+      <!-- Unique Image 1 -->
+      <div class="absolute inset-0 w-full h-full">
+        <img src="https://images.pexels.com/photos/37054867/pexels-photo-37054867.jpeg" alt="Dramatic mountain landscape"
+          class="w-full h-full object-cover object-center transform scale-105" data-aos="zoom-out"
+          data-aos-duration="2000">
+        <div class="absolute inset-0 hero-overlay"></div>
+      </div>
+
+      <div
+        class="container mx-auto px-4 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 mt-16">
+        <div class="w-full lg:w-1/2 text-white">
+          <div
+            class="inline-block px-4 py-1.5 rounded-full border border-white/20 glass text-xs font-semibold tracking-widest uppercase mb-6"
+            data-aos="fade-up" data-aos-delay="100">
+            Explore • Climb • Discover
+          </div>
+          <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-6" data-aos="fade-up"
+            data-aos-delay="200">
+            Find Your <br><span class="text-accent italic">Next Adventure</span>
+          </h1>
+          <p class="text-lg text-gray-200 mb-10 max-w-lg leading-relaxed" data-aos="fade-up" data-aos-delay="300">
+            Join a community of thrill-seekers. We organize premium trekking experiences to the world's most
+            breathtaking peaks and hidden trails.
+          </p>
+          <div class="flex flex-wrap gap-4" data-aos="fade-up" data-aos-delay="400">
+            <a href="treks.html"
+              class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition-all hover:-translate-y-1 shadow-lg shadow-accent/40 text-center">
+              Explore Treks
+            </a>
+            <a href="contact.html"
+              class="glass hover:bg-white/10 text-white px-8 py-4 rounded-full font-semibold transition-all hover:-translate-y-1 text-center flex items-center gap-2">
+              Join a Trek <i class="fa-solid fa-arrow-right rtl:-scale-x-100"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex justify-end" data-aos="fade-left" data-aos-delay="500">
+          <!-- Floating Information Card -->
+          <div class="glass rounded-2xl p-6 max-w-sm w-full relative">
+            <div
+              class="absolute -top-6 -right-6 bg-accent text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transform rotate-12">
+              <i class="fa-solid fa-compass text-2xl"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white mb-4">Featured Route</h3>
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 text-gray-200">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-mountain text-accent"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider opacity-80">Difficulty</p>
+                  <p class="font-semibold">Challenging (Level 4)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 text-gray-200">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                  <i class="fa-regular fa-clock text-accent"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider opacity-80">Duration</p>
+                  <p class="font-semibold">7 Days / 6 Nights</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 text-gray-200">
+                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-users text-accent"></i>
+                </div>
+                <div>
+                  <p class="text-xs uppercase tracking-wider opacity-80">Group Size</p>
+                  <p class="font-semibold">Max 12 People</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 — Upcoming Treks -->
+    <section class="py-24 bg-light dark:bg-dark relative">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6" data-aos="fade-up">
+          <div class="max-w-2xl">
+            <span class="text-accent font-semibold tracking-wider uppercase text-sm">Our Routes</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2 text-dark dark:text-white">Upcoming Treks</h2>
+            <p class="text-gray-600 dark:text-gray-400 mt-4 text-lg">Discover our handpicked expeditions designed for
+              unforgettable memories.</p>
+          </div>
+          <a href="treks.html"
+            class="shrink-0 flex items-center gap-2 font-semibold text-primary dark:text-white hover:text-accent dark:hover:text-accent transition-colors pb-1 border-b-2 border-accent">
+            View All Treks <i class="fa-solid fa-arrow-right rtl:-scale-x-100"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl shadow-gray-200/50 dark:shadow-none group"
+            data-aos="fade-up" data-aos-delay="100">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.pexels.com/photos/4381236/pexels-photo-4381236.jpeg" alt="Everest Base Camp"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+              <div
+                class="absolute top-4 left-4 bg-white/90 dark:bg-dark/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-dark dark:text-white flex items-center gap-1">
+                <i class="fa-solid fa-fire text-accent"></i> Popular
+              </div>
+              <div class="absolute bottom-4 right-4 bg-accent text-white px-4 py-2 rounded-lg font-bold shadow-lg">
+                $1,299
+              </div>
+            </div>
+            <div class="p-6 md:p-8">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <div class="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2 mb-1">
+                    <i class="fa-solid fa-location-dot"></i> Nepal, Himalayas
+                  </div>
+                  <h3
+                    class="text-2xl font-serif font-bold text-dark dark:text-white group-hover:text-accent transition-colors">
+                    Everest Base Camp</h3>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 mb-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-solid fa-mountain text-slate dark:text-gray-400"></i> Expert
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-regular fa-clock text-slate dark:text-gray-400"></i> 14 Days
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-regular fa-calendar text-slate dark:text-gray-400"></i> Oct 12, 2026
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-solid fa-users text-slate dark:text-gray-400"></i> Max 10
+                </div>
+              </div>
+              <a href="trek-details.html"
+                class="block w-full text-center py-3 rounded-lg border-2 border-gray-200 dark:border-gray-600 text-dark dark:text-white font-semibold group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all">
+                View Details
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl shadow-gray-200/50 dark:shadow-none group"
+            data-aos="fade-up" data-aos-delay="200">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.pexels.com/photos/33488609/pexels-photo-33488609.jpeg" alt="Mont Blanc Circuit"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+              <div class="absolute bottom-4 right-4 bg-accent text-white px-4 py-2 rounded-lg font-bold shadow-lg">
+                $890
+              </div>
+            </div>
+            <div class="p-6 md:p-8">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <div class="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2 mb-1">
+                    <i class="fa-solid fa-location-dot"></i> France / Italy / Swiss
+                  </div>
+                  <h3
+                    class="text-2xl font-serif font-bold text-dark dark:text-white group-hover:text-accent transition-colors">
+                    Mont Blanc Circuit</h3>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 mb-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-solid fa-mountain text-slate dark:text-gray-400"></i> Challenging
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-regular fa-clock text-slate dark:text-gray-400"></i> 11 Days
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-regular fa-calendar text-slate dark:text-gray-400"></i> Sep 05, 2026
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-solid fa-users text-slate dark:text-gray-400"></i> Max 12
+                </div>
+              </div>
+              <a href="trek-details.html"
+                class="block w-full text-center py-3 rounded-lg border-2 border-gray-200 dark:border-gray-600 text-dark dark:text-white font-semibold group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all">
+                View Details
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl shadow-gray-200/50 dark:shadow-none group"
+            data-aos="fade-up" data-aos-delay="300">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://loremflickr.com/600/400/snow,mountain?random=4" alt="Patagonia Frontier"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+              <div class="absolute bottom-4 right-4 bg-accent text-white px-4 py-2 rounded-lg font-bold shadow-lg">
+                $1,450
+              </div>
+            </div>
+            <div class="p-6 md:p-8">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <div class="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2 mb-1">
+                    <i class="fa-solid fa-location-dot"></i> Argentina / Chile
+                  </div>
+                  <h3
+                    class="text-2xl font-serif font-bold text-dark dark:text-white group-hover:text-accent transition-colors">
+                    Patagonia Frontier</h3>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 mb-6 pt-4 border-t border-gray-100 dark:border-gray-700">
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-solid fa-mountain text-slate dark:text-gray-400"></i> Moderate
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-regular fa-clock text-slate dark:text-gray-400"></i> 9 Days
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-regular fa-calendar text-slate dark:text-gray-400"></i> Nov 20, 2026
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+                  <i class="fa-solid fa-users text-slate dark:text-gray-400"></i> Max 8
+                </div>
+              </div>
+              <a href="trek-details.html"
+                class="block w-full text-center py-3 rounded-lg border-2 border-gray-200 dark:border-gray-600 text-dark dark:text-white font-semibold group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all">
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 — Choose Your Challenge -->
+    <section class="py-24 bg-white dark:bg-gray-900">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+          <span class="text-accent font-semibold tracking-wider uppercase text-sm">Levels</span>
+          <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2 text-dark dark:text-white mb-4">Choose Your
+            Challenge</h2>
+          <p class="text-gray-600 dark:text-gray-400 text-lg">From gentle scenic walks to technical high-altitude
+            climbs, we have a path for every adventurer.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Easy -->
+          <div
+            class="bg-light dark:bg-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300 border-t-4 border-green-500"
+            data-aos="fade-right" data-aos-delay="100">
+            <div
+              class="w-12 h-12 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-dark dark:text-white mb-2">Easy</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Perfect for beginners and families. Gentle terrain.
+            </p>
+            <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> No prior
+                experience</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> 2-4 hours / day
+              </li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-500 mt-1"></i> Flat to
+                undulating</li>
+            </ul>
+            <div class="absolute -bottom-10 -right-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <i class="fa-solid fa-mountain text-9xl"></i>
+            </div>
+          </div>
+
+          <!-- Moderate -->
+          <div
+            class="bg-light dark:bg-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300 border-t-4 border-blue-500"
+            data-aos="fade-right" data-aos-delay="200">
+            <div
+              class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-person-hiking"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-dark dark:text-white mb-2">Moderate</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">For active individuals. Some steep sections.</p>
+            <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1"></i> Basic fitness
+                needed</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1"></i> 4-6 hours / day
+              </li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-blue-500 mt-1"></i> Hilly terrain</li>
+            </ul>
+            <div class="absolute -bottom-10 -right-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <i class="fa-solid fa-mountain text-9xl"></i>
+            </div>
+          </div>
+
+          <!-- Challenging -->
+          <div
+            class="bg-light dark:bg-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300 border-t-4 border-accent"
+            data-aos="fade-right" data-aos-delay="300">
+            <div
+              class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 text-accent rounded-full flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-mountain-sun"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-dark dark:text-white mb-2">Challenging</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-6">Demanding treks requiring stamina and preparation.
+            </p>
+            <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1"></i> High fitness
+                required</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1"></i> 6-8 hours / day</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-accent mt-1"></i> High altitude</li>
+            </ul>
+            <div class="absolute -bottom-10 -right-10 opacity-5 group-hover:opacity-10 transition-opacity">
+              <i class="fa-solid fa-mountain text-9xl"></i>
+            </div>
+          </div>
+
+          <!-- Expert -->
+          <div
+            class="bg-primary p-8 rounded-2xl relative overflow-hidden group hover:-translate-y-2 transition-transform duration-300 border-t-4 border-black dark:border-gray-600"
+            data-aos="fade-right" data-aos-delay="400">
+            <div class="w-12 h-12 bg-white/10 text-white rounded-full flex items-center justify-center text-xl mb-6">
+              <i class="fa-solid fa-icicles"></i>
+            </div>
+            <h3 class="text-2xl font-serif font-bold text-white mb-2">Expert</h3>
+            <p class="text-gray-300 text-sm mb-6">Technical climbs for experienced mountaineers only.</p>
+            <ul class="space-y-3 text-sm text-gray-200">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-white mt-1"></i> Technical skills</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-white mt-1"></i> 8+ hours / day</li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-white mt-1"></i> Extreme conditions
+              </li>
+            </ul>
+            <div class="absolute -bottom-10 -right-10 opacity-10 group-hover:opacity-20 transition-opacity">
+              <i class="fa-solid fa-mountain text-9xl text-white"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 — Why Trek With Us -->
+    <section class="py-24 bg-light dark:bg-dark relative overflow-hidden">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+          <div class="w-full lg:w-1/2 relative" data-aos="fade-right">
+            <!-- Unique Image 5 -->
+            <img src="https://loremflickr.com/800/1000/hiking,group?random=5" alt="Trekking Group"
+              class="rounded-3xl shadow-2xl relative z-10 w-full object-cover h-[600px]">
+            <div class="absolute -top-10 -left-10 w-full h-full border-2 border-accent rounded-3xl z-0 hidden md:block">
+            </div>
+            <!-- Decorative badge -->
+            <div
+              class="absolute bottom-10 -right-10 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-xl z-20 max-w-xs animate-bounce"
+              style="animation-duration: 3s;">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center text-2xl shrink-0">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-dark dark:text-white">Safety First</h4>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">100% flawless safety record</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-1/2">
+            <span class="text-accent font-semibold tracking-wider uppercase text-sm" data-aos="fade-up">The TrekClub
+              Difference</span>
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mt-2 text-dark dark:text-white mb-8" data-aos="fade-up"
+              data-aos-delay="100">Why Trek With Us?</h2>
+
+            <div class="space-y-8">
+              <div class="flex gap-4" data-aos="fade-up" data-aos-delay="200">
+                <div
+                  class="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shrink-0 shadow-md text-accent text-xl">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Experienced Trek Leaders</h3>
+                  <p class="text-gray-600 dark:text-gray-400">Our certified guides have summited the toughest peaks and
+                    are trained in advanced wilderness first aid.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4" data-aos="fade-up" data-aos-delay="300">
+                <div
+                  class="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shrink-0 shadow-md text-accent text-xl">
+                  <i class="fa-solid fa-users-viewfinder"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Small Group Experiences</h3>
+                  <p class="text-gray-600 dark:text-gray-400">We cap our groups at 12 participants to ensure personal
+                    attention and a close-knit community feel.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4" data-aos="fade-up" data-aos-delay="400">
+                <div
+                  class="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shrink-0 shadow-md text-accent text-xl">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Carefully Planned Routes</h3>
+                  <p class="text-gray-600 dark:text-gray-400">We design itineraries with proper acclimatization days and
+                    access to exclusive, less-crowded trails.</p>
+                </div>
+              </div>
+
+              <div class="flex gap-4" data-aos="fade-up" data-aos-delay="500">
+                <div
+                  class="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shrink-0 shadow-md text-accent text-xl">
+                  <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-dark dark:text-white mb-2">Sustainable Trekking</h3>
+                  <p class="text-gray-600 dark:text-gray-400">We follow Leave No Trace principles and actively support
+                    the local communities we visit.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 — Adventure Stats -->
+    <section class="py-24 bg-primary relative text-white overflow-hidden">
+      <!-- Topographic Background Pattern (CSS pseudo-element approximation) -->
+      <div
+        class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent bg-[length:20px_20px]">
+      </div>
+
+      <div class="container mx-auto px-4 lg:px-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center divide-x-0 md:divide-x divide-white/20">
+          <div data-aos="zoom-in" data-aos-delay="100">
+            <i class="fa-solid fa-route text-4xl text-accent mb-4"></i>
+            <div class="text-5xl font-serif font-bold mb-2 counter" data-count="120">0+</div>
+            <div class="text-gray-300 font-medium uppercase tracking-wider text-sm">Treks Completed</div>
+          </div>
+          <div data-aos="zoom-in" data-aos-delay="200">
+            <i class="fa-solid fa-users text-4xl text-accent mb-4"></i>
+            <div class="text-5xl font-serif font-bold mb-2 counter" data-count="2500">0+</div>
+            <div class="text-gray-300 font-medium uppercase tracking-wider text-sm">Adventurers</div>
+          </div>
+          <div data-aos="zoom-in" data-aos-delay="300">
+            <i class="fa-solid fa-map text-4xl text-accent mb-4"></i>
+            <div class="text-5xl font-serif font-bold mb-2 counter" data-count="40">0+</div>
+            <div class="text-gray-300 font-medium uppercase tracking-wider text-sm">Unique Routes</div>
+          </div>
+          <div data-aos="zoom-in" data-aos-delay="400">
+            <i class="fa-solid fa-calendar-check text-4xl text-accent mb-4"></i>
+            <div class="text-5xl font-serif font-bold mb-2 counter" data-count="15">0+</div>
+            <div class="text-gray-300 font-medium uppercase tracking-wider text-sm">Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6 — Final Adventure CTA -->
+    <section class="relative py-24 bg-white dark:bg-gray-900 flex items-center justify-center text-center overflow-hidden">
+      <div class="container mx-auto px-4 relative z-10 max-w-4xl" data-aos="fade-up">
+        <h2 class="text-5xl md:text-7xl font-serif font-bold mb-6 text-dark dark:text-white">Your Next Summit Is Waiting</h2>
+        <p class="text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto">Don't let another season pass by. Join our expert
+          guides and experience the profound beauty of the world's greatest trails.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="treks.html"
+            class="bg-accent hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition-all hover:scale-105 shadow-lg shadow-accent/40">
+            Browse Treks
+          </a>
+          <a href="contact.html"
+            class="border-2 border-gray-200 dark:border-gray-700 text-dark dark:text-white px-8 py-4 rounded-full font-semibold transition-all hover:border-accent hover:text-accent hover:scale-105">
+            Register Now
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white pt-20 pb-10 border-t border-white/10">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <!-- Brand Info -->
+        <div>
+          <a href="index.html" class="flex items-center gap-2 mb-6">
+            <i class="fa-solid fa-mountain-sun text-accent text-3xl"></i>
+            <span class="font-serif font-bold text-2xl tracking-tight">TrekClub</span>
+          </a>
+          <p class="text-gray-400 mb-6 leading-relaxed">
+            Premium trekking and hiking experiences for those who seek adventure, nature, and personal growth.
+          </p>
+          <div class="flex gap-4">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-instagram"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-youtube"></i></a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-accent transition-colors"><i
+                class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif text-xl font-bold mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="text-gray-400 hover:text-accent transition-colors">About Us</a></li>
+            <li><a href="experiences.html" class="text-gray-400 hover:text-accent transition-colors">Past
+                Experiences</a></li>
+            <li><a href="gallery.html" class="text-gray-400 hover:text-accent transition-colors">Gallery</a></li>
+            <li><a href="gear-safety.html" class="text-gray-400 hover:text-accent transition-colors">Gear & Safety</a>
+            </li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-accent transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Trek Routes -->
+        <div>
+          <h4 class="font-serif text-xl font-bold mb-6">Top Routes</h4>
+          <ul class="space-y-3">
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Everest Base
+                Camp</a></li>
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Mont Blanc
+                Circuit</a></li>
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Inca Trail,
+                Peru</a></li>
+            <li><a href="trek-details.html" class="text-gray-400 hover:text-accent transition-colors">Kilimanjaro
+                Summit</a></li>
+            <li><a href="treks.html"
+                class="text-gray-400 hover:text-accent transition-colors text-sm font-semibold mt-2 block">View All
+                Routes &rarr;</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-serif text-xl font-bold mb-6">Join The Club</h4>
+          <p class="text-gray-400 mb-4">Subscribe to get updates on new routes and early bird registration.</p>
+          <form class="flex flex-col gap-3">
+            <input type="email" placeholder="Email Address"
+              class="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent w-full"
+              required>
+            <button type="submit"
+              class="bg-accent hover:bg-orange-600 text-white rounded-lg px-4 py-3 font-semibold transition-colors w-full">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div
+        class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+        <p>&copy; 2026 TrekClub. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        </div>
+        <!-- Back to top -->
+        <a href="#"
+          class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent hover:text-white transition-colors"
+          aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS Initialization is in main.js -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
