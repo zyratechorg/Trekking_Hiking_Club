@@ -185,6 +185,10 @@ html, body {
   width: 100% !important;
 }
 
+main {
+  overflow-x: hidden !important;
+}
+
 *, *::before, *::after {
   box-sizing: border-box !important;
 }
