@@ -360,9 +360,9 @@
         </div>
 
         <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-700" data-aos="fade-up" data-aos-delay="100">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[800px]">
-              <thead>
+          <div>
+            <table class="w-full text-left border-collapse block lg:table">
+              <thead class="hidden lg:table-header-group">
                 <tr class="bg-gray-50 dark:bg-gray-900/50 text-gray-600 dark:text-gray-400 text-sm uppercase tracking-wider">
                   <th class="p-6 font-bold">Route</th>
                   <th class="p-6 font-bold">Date</th>
@@ -371,46 +371,79 @@
                   <th class="p-6 font-bold">Action</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
-                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                  <td class="p-6">
-                    <p class="font-bold text-dark dark:text-white text-lg">Annapurna Circuit</p>
-                    <p class="text-sm text-gray-500">Nepal</p>
+              <tbody class="block lg:table-row-group divide-y divide-gray-100 dark:divide-gray-700">
+                <tr class="block lg:table-row hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors p-4 lg:p-0">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Route</span>
+                    <div class="text-right lg:text-left">
+                      <p class="font-bold text-dark dark:text-white text-lg">Annapurna Circuit</p>
+                      <p class="text-sm text-gray-500">Nepal</p>
+                    </div>
                   </td>
-                  <td class="p-6 text-gray-700 dark:text-gray-300 font-medium">Oct 12, 2026</td>
-                  <td class="p-6 text-gray-700 dark:text-gray-300">15 Days</td>
-                  <td class="p-6">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none text-gray-700 dark:text-gray-300 font-medium">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Date</span>
+                    <span>Oct 12, 2026</span>
+                  </td>
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none text-gray-700 dark:text-gray-300">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Duration</span>
+                    <span>15 Days</span>
+                  </td>
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Availability</span>
                     <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">4 Spots Left</span>
                   </td>
-                  <td class="p-6">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 lg:pt-6 border-b lg:border-none border-transparent">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Action</span>
                     <a href="contact.html" class="text-accent font-bold hover:text-orange-600 transition-colors">Book Now &rarr;</a>
                   </td>
                 </tr>
-                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                  <td class="p-6">
-                    <p class="font-bold text-dark dark:text-white text-lg">Mont Blanc Circuit</p>
-                    <p class="text-sm text-gray-500">France / Italy</p>
+                <tr class="block lg:table-row hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors p-4 lg:p-0">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Route</span>
+                    <div class="text-right lg:text-left">
+                      <p class="font-bold text-dark dark:text-white text-lg">Mont Blanc Circuit</p>
+                      <p class="text-sm text-gray-500">France / Italy</p>
+                    </div>
                   </td>
-                  <td class="p-6 text-gray-700 dark:text-gray-300 font-medium">Nov 05, 2026</td>
-                  <td class="p-6 text-gray-700 dark:text-gray-300">11 Days</td>
-                  <td class="p-6">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none text-gray-700 dark:text-gray-300 font-medium">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Date</span>
+                    <span>Nov 05, 2026</span>
+                  </td>
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none text-gray-700 dark:text-gray-300">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Duration</span>
+                    <span>11 Days</span>
+                  </td>
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Availability</span>
                     <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold">Sold Out</span>
                   </td>
-                  <td class="p-6">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 lg:pt-6 border-b lg:border-none border-transparent">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Action</span>
                     <a href="contact.html" class="text-gray-400 font-bold hover:text-gray-600 transition-colors">Join Waitlist</a>
                   </td>
                 </tr>
-                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
-                  <td class="p-6">
-                    <p class="font-bold text-dark dark:text-white text-lg">Patagonia Frontier</p>
-                    <p class="text-sm text-gray-500">Argentina</p>
+                <tr class="block lg:table-row hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors p-4 lg:p-0">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Route</span>
+                    <div class="text-right lg:text-left">
+                      <p class="font-bold text-dark dark:text-white text-lg">Patagonia Frontier</p>
+                      <p class="text-sm text-gray-500">Argentina</p>
+                    </div>
                   </td>
-                  <td class="p-6 text-gray-700 dark:text-gray-300 font-medium">Dec 20, 2026</td>
-                  <td class="p-6 text-gray-700 dark:text-gray-300">9 Days</td>
-                  <td class="p-6">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none text-gray-700 dark:text-gray-300 font-medium">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Date</span>
+                    <span>Dec 20, 2026</span>
+                  </td>
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none text-gray-700 dark:text-gray-300">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Duration</span>
+                    <span>9 Days</span>
+                  </td>
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 border-b border-dashed border-gray-200 dark:border-gray-700 lg:border-none">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Availability</span>
                     <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">Available</span>
                   </td>
-                  <td class="p-6">
+                  <td class="flex justify-between items-center lg:table-cell py-3 lg:p-6 lg:pt-6 border-b lg:border-none border-transparent">
+                    <span class="lg:hidden font-bold text-xs text-gray-500 uppercase tracking-wider">Action</span>
                     <a href="contact.html" class="text-accent font-bold hover:text-orange-600 transition-colors">Book Now &rarr;</a>
                   </td>
                 </tr>
