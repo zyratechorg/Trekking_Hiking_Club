@@ -128,30 +128,30 @@ document.addEventListener('DOMContentLoaded', () => {
     counters.forEach(counter => observer.observe(counter));
   }
 
-  // Remove Dropdowns (Home and Treks)
+  const pathname = window.location.pathname;
+  const isHome1Active = pathname.endsWith('/') || pathname.endsWith('index.html');
+  const isHome2Active = pathname.endsWith('home-2.html');
+
+  // Desktop Menu: Flatten Dropdowns
   const desktopHome = document.querySelector('nav ul li a[href="index.html"]');
   if (desktopHome && desktopHome.parentElement.classList.contains('group')) {
-      desktopHome.innerHTML = 'Home 1'; // Change to Home 1
-      if (desktopHome.nextElementSibling) desktopHome.nextElementSibling.remove(); // Remove dropdown div
+      desktopHome.innerHTML = 'Home 1';
+      if (desktopHome.nextElementSibling) desktopHome.nextElementSibling.remove();
       desktopHome.parentElement.classList.remove('relative', 'group');
       
-      const isHome2Active = window.location.pathname.endsWith('home-2.html');
-      if (isHome2Active) {
-          desktopHome.classList.remove('text-accent');
-      }
-      
       const home2Li = document.createElement('li');
-      home2Li.innerHTML = `<a href="home-2.html" class="hover:text-accent transition-colors py-2 ${isHome2Active ? 'text-accent' : ''}">Home 2</a>`;
+      home2Li.innerHTML = `<a href="home-2.html" class="hover:text-accent transition-colors py-2">Home 2</a>`;
       desktopHome.parentElement.after(home2Li);
   }
   
   const desktopTreks = document.querySelector('nav ul li a[href="treks.html"]');
   if (desktopTreks && desktopTreks.parentElement.classList.contains('group')) {
-      desktopTreks.innerHTML = 'Treks'; // Remove chevron
-      if (desktopTreks.nextElementSibling) desktopTreks.nextElementSibling.remove(); // Remove dropdown div
+      desktopTreks.innerHTML = 'Treks';
+      if (desktopTreks.nextElementSibling) desktopTreks.nextElementSibling.remove();
       desktopTreks.parentElement.classList.remove('relative', 'group');
   }
 
+  // Mobile Menu: Flatten Dropdowns
   const mobileMenuEl = document.getElementById('mobile-menu');
   if (mobileMenuEl) {
       const divs = Array.from(mobileMenuEl.querySelectorAll('div'));
@@ -159,22 +159,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const homeDiv = divs.find(d => d.textContent.trim() === 'Home');
       if (homeDiv) {
           const li = homeDiv.parentElement;
-          const isHome2Active = window.location.pathname.endsWith('home-2.html');
-          const isActive = homeDiv.classList.contains('text-accent') && !isHome2Active;
-          
-          li.innerHTML = `<a href="index.html" class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2 ${isActive ? 'text-accent' : ''}">Home 1</a>`;
+          li.innerHTML = `<a href="index.html" class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Home 1</a>`;
           
           const home2Li = document.createElement('li');
-          home2Li.innerHTML = `<a href="home-2.html" class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2 ${isHome2Active ? 'text-accent' : ''}">Home 2</a>`;
+          home2Li.innerHTML = `<a href="home-2.html" class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Home 2</a>`;
           li.after(home2Li);
       }
       
       const treksDiv = divs.find(d => d.textContent.trim() === 'Treks');
       if (treksDiv) {
           const li = treksDiv.parentElement;
-          const isActive = treksDiv.classList.contains('text-accent');
-          li.innerHTML = `<a href="treks.html" class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2 ${isActive ? 'text-accent' : ''}">Treks</a>`;
+          li.innerHTML = `<a href="treks.html" class="block hover:text-accent border-b border-gray-100 dark:border-gray-800 pb-2">Treks</a>`;
       }
   }
+
+  // Set Active Classes Dynamically for ALL nav links (Desktop & Mobile)
+  const allNavLinks = document.querySelectorAll('nav ul a, #mobile-menu ul a');
+  allNavLinks.forEach(a => {
+      a.classList.remove('text-accent'); // Clear hardcoded active classes
+      const href = a.getAttribute('href');
+      
+      if (!href) return;
+      
+      let shouldBeActive = false;
+      if (href === 'index.html' && isHome1Active) shouldBeActive = true;
+      else if (href === 'home-2.html' && isHome2Active) shouldBeActive = true;
+      else if (href !== 'index.html' && href !== 'home-2.html' && pathname.endsWith(href)) shouldBeActive = true;
+      
+      if (shouldBeActive) {
+          a.classList.add('text-accent');
+      }
+  });
 
 });

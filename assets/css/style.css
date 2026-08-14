@@ -201,7 +201,7 @@ video:not(.object-cover):not(.absolute):not(.h-full) {
 
 /* Ensure absolute elements don't bleed out of viewport */
 @media (max-width: 1023px) {
-  .absolute {
+  .absolute:not(.w-full):not(.inset-0):not(.inset-x-0) {
     max-width: calc(100vw - 2rem) !important;
   }
 }
@@ -239,7 +239,8 @@ video:not(.object-cover):not(.absolute):not(.h-full) {
   }
   
   a.bg-accent, button.bg-accent, 
-  a.border-accent, button.border-accent {
+  a.border-accent, button.border-accent,
+  .hero-responsive-container a.glass {
     width: 100% !important;
     justify-content: center !important;
     text-align: center !important;
